@@ -18,11 +18,13 @@
     </div>
 </template>
 <script setup>
+import { usePreferencesStore } from '@/stores/preferences';
 import { useVisitorStore } from '@/stores/visitor';
 import { onMounted } from 'vue';
 
 
 const visitorStore = useVisitorStore();
+const preferencesStore = usePreferencesStore();
 
 const welcome = () => {
     return "Hello! Welcome to my Page!"
@@ -30,8 +32,10 @@ const welcome = () => {
 
 const getTime = () => {
     const now = new Date();
-
-    return `[${now.getDay()}/${now.getMonth()}/${now.getFullYear()}] ${now.getHours()}:${now.getMinutes()}:${now.getSeconds()}`
+    const dateStr = new Intl.DateTimeFormat(preferencesStore.$state.language).format(now);
+    const timeStr = now.toLocaleTimeString(preferencesStore.$state.language);
+    
+    return `[${dateStr}] ${timeStr}`;
 }
 
 onMounted(() => {

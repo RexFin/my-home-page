@@ -1,10 +1,10 @@
-import { defineStore } from 'pinia'
+import { defineStore } from "pinia"
 
-const STORAGE_ID = 'visitor_id';
+const STORAGE_ID = "visitor_id";
 
-export const useVisitorStore = defineStore('visitor', {
+export const useVisitorStore = defineStore("visitor", {
     state: () => ({ 
-        visitorID: localStorage.getItem(STORAGE_ID) || '',
+        visitorID: localStorage.getItem(STORAGE_ID) || "",
     }),
 
     actions: {
