@@ -19,9 +19,9 @@ onMounted(() => {
 
     <RouterView />
 
-    <Footer>
+    <footer>
         <MyFooter />
-    </Footer>
+    </footer>
 </template>
 
 <style>
