@@ -15,14 +15,14 @@
 
         <div class="nav-group">
             <button class="icon-btn">
-                <LanguageSolid class="icon" />
+                <GearSolid1 class="icon preference-icon" />
             </button>
         </div>
 
     </nav>
 </template>
 <script setup>
-import LanguageSolid from './icons/LanguageSolid.vue';
+import GearSolid1 from './icons/GearSolid1.vue';
 
 
 </script>
@@ -81,5 +81,14 @@ import LanguageSolid from './icons/LanguageSolid.vue';
         color: white;
         text-decoration: none;
         font-size: 30px;
+    }
+
+    .preference-icon {
+        padding: 5px;
+        transition: all .7s ease-out;
+    }
+
+    .preference-icon:hover {
+        transform: rotate(180deg);
     }
 </style>
