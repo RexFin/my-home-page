@@ -36,7 +36,7 @@ import { useI18n } from 'vue-i18n';
 import { usePreferencesStore } from '@/stores/preferences';
 
 import { defineEmits } from 'vue';
-import { appInfo } from '@/config/AppVersion';
+import { appInfo } from '@/config/appVersion';
 
 const { locale } = useI18n();
 const preferencesStore = usePreferencesStore();
