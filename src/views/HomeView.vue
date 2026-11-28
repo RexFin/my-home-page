@@ -8,7 +8,7 @@
                         <p><span class="console-time-text">{{ getTime() }}:</span> console.log(welcome());</p>
                         <p><span class="console-time-text">{{ getTime() }}:</span> Hello! Welcome to my Page!</p>
                     </div>
-                    <div class="console-bottom"><p>{{ visitorStore.$state.visitorID }}: aboutMe()<span class="console-line">_</span></p></div>
+                    <div class="console-bottom"><p>{{ visitorStore.$state.visitorID }}: <span style="color: white;"><span class="console-line">_</span></span></p></div>
                 </div>
             </div>
         </section>
