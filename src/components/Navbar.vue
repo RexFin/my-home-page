@@ -7,10 +7,10 @@
         </div>
 
         <div class="nav-group">
-            <RouterLink to="/" class="nav_element target-to-hit tektur">Home</RouterLink>
-            <a class="nav_element target-to-hit tektur" href="#">About</a>
-            <a class="nav_element target-to-hit tektur" href="#">Projects</a>
-            <a class="nav_element target-to-hit tektur" href="#">Contacts</a>
+            <RouterLink to="/" class="nav_element target-to-hit tektur">{{ $t('navbar.home') }}</RouterLink>
+            <a class="nav_element target-to-hit tektur" href="#">{{ $t('navbar.about') }}</a>
+            <a class="nav_element target-to-hit tektur" href="#">{{ $t('navbar.projects') }}</a>
+            <a class="nav_element target-to-hit tektur" href="#">{{ $t('navbar.contacts') }}</a>
         </div>
 
         <div class="nav-group">
@@ -35,14 +35,22 @@
         </div>
 
     </nav>
+
+    <Teleport to="body">
+        <PreferenceModal
+            v-if="isModalOpen"
+            @close="isModalOpen = false"
+        />
+    </Teleport>
 </template>
 <script setup>
 import GithubLogo from './icons/GithubLogo.vue'
 import GearSolid1 from './icons/GearSolid1.vue';
 import { ref, onUnmounted } from 'vue';
+import PreferenceModal from './PreferenceModal.vue';
 
 const isRunning = ref(false);
-const isPreferenceModalOpen = ref(false);
+const isModalOpen = ref(false);
 const preferenceBtnRef = ref(null);
 
 let animationFrameId = null;
@@ -98,7 +106,7 @@ const handleTransitionEnd = (event) => {
     console.log('вышел');
     resetTargets()
     isRunning.value = false
-    isPreferenceModalOpen.value = true;
+    isModalOpen.value = true;
 
     if (animationFrameId) {
       cancelAnimationFrame(animationFrameId);
@@ -177,12 +185,13 @@ onUnmounted(() => {
         top: 0;
     }
 
-    .nav_element:hover {
+    .nav_element:hover, .nav_element:focus {
         width: 230px;
         background-color: var(--cool-steel);
         border-color: var(--cool-steel);
         letter-spacing: 3px;
         text-shadow: 0 5px 1px rgba(255, 255, 255, 0.4);
+        outline: none;
     }
 
     .nav_element:hover::before {
@@ -222,6 +231,10 @@ onUnmounted(() => {
     }
 
     .preference-btn:not(.gear-running) .preference-icon:hover {
+        animation: rotating 1s cubic-bezier(0.3, 0.74, 0.52, 1.43) infinite;
+    }
+
+    .preference-btn:focus svg {
         animation: rotating 1s cubic-bezier(0.3, 0.74, 0.52, 1.43) infinite;
     }
 
@@ -280,7 +293,7 @@ onUnmounted(() => {
         height: 30px;
     }
 
-    .github-link:hover {
+    .github-link:hover, .github-link:focus {
         animation: jumping-anim 1s ease-out;
     }
 
